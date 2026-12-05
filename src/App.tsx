@@ -413,9 +413,9 @@ export default function App() {
           ))}
         </div>
         <div className="hero-kicker">
-          <span>IT Student</span>
+          <span>IT Graduating Student</span>
           <span>Cybersecurity</span>
-          <span>Portfolio / 2025</span>
+          <span>Portfolio / 2026</span>
         </div>
         <div className="hero-copy">
           <p className="mono-label">Hello, I’m Chester</p>
@@ -691,7 +691,7 @@ export default function App() {
       <footer>
         <div className="footer-top">
           <p className="mono-label">Have an opportunity or an idea?</p>
-          <a href="mailto:chester.landicho@example.com">
+          <a href="mailto:landichochesterneil@gmail.com">
             Let’s build
             <br />
             something <span>secure.</span>
@@ -699,15 +699,25 @@ export default function App() {
           </a>
         </div>
         <div className="footer-bottom">
-          <p>© 2025 Chester Neil Landicho</p>
+          <p>© 2026 Chester Neil Landicho</p>
           <div>
-            <a href="https://github.com" target="_blank" rel="noreferrer">
+            <a
+              href="https://www.youtube.com/watch?v=5T5BY1j2MkE&time_continue=1&source_ve_path=MjM4NTE&embeds_referring_euri=https%3A%2F%2Fwww.bing.com%2F&embeds_referring_origin=https%3A%2F%2Fwww.bing.com&themeRefresh=1"
+              target="_blank"
+              rel="noreferrer"
+            >
               GitHub
             </a>
-            <a href="https://linkedin.com" target="_blank" rel="noreferrer">
+            <a
+              href="https://www.youtube.com/watch?v=xwXpNFI4GME&t=1s"
+              target="_blank"
+              rel="noreferrer"
+            >
               LinkedIn
             </a>
-            <a href="mailto:chester.landicho@example.com">Email</a>
+            <a href="https://i.pinimg.com/originals/24/72/7a/24727aa6a8986639e195bc50fdfbb08d.jpg">
+              Email
+            </a>
           </div>
           <button onClick={() => goTo("home")}>Back to top ↑</button>
         </div>
