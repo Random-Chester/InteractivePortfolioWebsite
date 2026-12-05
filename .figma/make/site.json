@@ -1,0 +1,10 @@
+{
+  "description": "Explore Chester Neil Landicho’s interactive portfolio showcasing IT projects, certifications, tools, and assets as he pursues a career in cybersecurity.",
+  "robots": {
+    "index": false
+  },
+  "accessibility": {
+    "addBypassLinks": false,
+    "ignoreReducedMotion": false
+  }
+}
