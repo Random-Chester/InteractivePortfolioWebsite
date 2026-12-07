@@ -3,6 +3,7 @@ import { useEffect, useRef, useState } from "react";
 type IconName =
   | "arrow"
   | "code"
+  | "database"
   | "download"
   | "figma"
   | "github"
@@ -17,141 +18,95 @@ type IconName =
 const projects = [
   {
     number: "01",
-    title: "Packet Sentinel",
-    category: "Security",
+    title: "NumWars",
+    category: "Capstone",
     description:
-      "A lightweight network monitor that inspects traffic, flags suspicious patterns, and turns raw packets into readable security events.",
-    tags: ["Python", "Scapy", "Threat detection"],
-    visual: "packet",
+      "A mobile arithmetic learning game with PvP mode for Grade 5 students, built with Tagaytay City Central School. It has an adventure mode with boss battles, real-time PvP, achievements, and cloud-saved progress. I helped code the app and tracked team tasks and deadlines in Notion.",
+    tags: ["Unity", "C#", "Firebase"],
+    visual: "vault",
+    links: [] as { label: string; href: string }[],
   },
   {
     number: "02",
-    title: "Campus Vault",
-    category: "Development",
+    title: "Salo",
+    category: "Personal",
     description:
-      "A role-based document portal designed to help student organizations store, organize, and securely share important files.",
-    tags: ["React", "Node.js", "RBAC"],
-    visual: "vault",
-  },
-  {
-    number: "03",
-    title: "PhishLab",
-    category: "Security",
-    description:
-      "An awareness platform with simulated phishing scenarios, instant learning feedback, and team-level reporting.",
-    tags: ["TypeScript", "Security UX", "Analytics"],
-    visual: "phish",
-  },
-  {
-    number: "04",
-    title: "Asset Grid",
-    category: "Development",
-    description:
-      "A clean inventory dashboard for tracking devices, maintenance status, assignment history, and software licenses.",
-    tags: ["React", "PostgreSQL", "REST API"],
+      "A shift-coverage board built for Philippine small businesses. Deployed on Vercel with Upstash Redis and GitHub Actions CI.",
+    tags: ["React", "TypeScript", "Node.js"],
     visual: "grid",
+    links: [
+      { label: "GitHub", href: "https://github.com/Random-Chester/Salo" },
+      { label: "Live site", href: "https://salo-liard.vercel.app" },
+    ],
   },
 ];
 
 const certificates = [
   {
-    year: "2025",
-    title: "AWS Cloud Quest: Cloud Practitioner",
+    year: "2026",
+    title: "AWS Academy Graduate: Cloud Foundations",
+    issuer: "AWS Academy",
+    detail:
+      "Training badge for a 20-hour course on core cloud concepts and AWS services, completed on November 9, 2026.",
+  },
+  {
+    year: "2026",
+    title: "Project Management Fundamentals 101",
+    issuer: "PMI Authorized Training Partner · MST Connect",
+    detail:
+      "Workshop covering project management basics with an introduction to ClickUp, Trello, and Notion. Completed November 8, 2026 for 4 PDUs.",
+  },
+  {
+    year: "2026",
+    title: "AWS Training & Certification Labs",
     issuer: "AWS Training and Certification",
     detail:
-      "Earned the AWS Cloud Quest badge through hands-on cloud fundamentals, architecture, security, and core AWS services.",
-  },
-  {
-    year: "2025",
-    title: "Google Cybersecurity Professional",
-    issuer: "Coursera / Google",
-    detail:
-      "Foundations of security operations, network defense, Linux, SQL, and incident response.",
-  },
-  {
-    year: "2024",
-    title: "Introduction to Cybersecurity",
-    issuer: "Cisco Networking Academy",
-    detail: "Core cyber threats, attack methods, protection strategies, and professional pathways.",
-  },
-  {
-    year: "2024",
-    title: "Ethical Hacking Essentials",
-    issuer: "EC-Council",
-    detail:
-      "A practical introduction to reconnaissance, vulnerability assessment, and ethical testing.",
-  },
-  {
-    year: "2023",
-    title: "IT Specialist: Network Security",
-    issuer: "Certiport",
-    detail: "Network security concepts, access controls, device hardening, and secure protocols.",
+      "Hands-on introductions to Amazon EC2, VPC, S3, DynamoDB, Lambda, API Gateway, CloudFront, IAM, and AWS KMS, plus a basic audit of an AWS environment and a Builder Labs intro to the AWS Cloud.",
   },
 ];
 
 const tools = [
   {
-    name: "VS Code",
-    icon: "vscode" as IconName,
-    level: "Daily driver",
-    copy: "My primary workspace for building, debugging, and documenting projects.",
+    name: "Unity & C#",
+    icon: "code" as IconName,
+    level: "Game development",
+    copy: "Used to build NumWars, my capstone project, including gameplay, UI, and online features.",
   },
   {
-    name: "Kali Linux",
-    icon: "kali" as IconName,
-    level: "Security lab",
-    copy: "A controlled environment for learning ethical testing and security analysis.",
-  },
-  {
-    name: "Wireshark",
-    icon: "network" as IconName,
-    level: "Packet analysis",
-    copy: "Used to inspect protocols, trace network behavior, and investigate anomalies.",
-  },
-  {
-    name: "Nmap",
+    name: "Android Studio",
     icon: "terminal" as IconName,
-    level: "Network discovery",
-    copy: "Used to map lab networks, identify exposed services, and understand attack surfaces.",
+    level: "Mobile development",
+    copy: "Used for Java-based Android development and for testing and packaging mobile builds.",
+  },
+  {
+    name: "Firebase & MySQL",
+    icon: "database" as IconName,
+    level: "Databases",
+    copy: "Used for authentication, cloud data storage, and relational databases with SQL.",
   },
   {
     name: "GitHub",
     icon: "github" as IconName,
     level: "Version control",
-    copy: "Where I manage source code, document progress, and collaborate on projects.",
+    copy: "Where I manage source code, track changes, and document progress on my projects.",
+  },
+  {
+    name: "Linux",
+    icon: "kali" as IconName,
+    level: "Systems & OS",
+    copy: "I run Ubuntu in a VM and Kali Linux and Parrot OS on a laptop to learn system administration.",
+  },
+  {
+    name: "Networking",
+    icon: "network" as IconName,
+    level: "Home lab",
+    copy: "I set up Wi-Fi with MAC address filtering and built a private network between my devices with Tailscale.",
   },
   {
     name: "Figma",
     icon: "figma" as IconName,
     level: "UI planning",
-    copy: "For turning rough concepts into considered flows and interface systems.",
-  },
-  {
-    name: "Burp Suite",
-    icon: "shield" as IconName,
-    level: "Web testing",
-    copy: "A hands-on toolkit for understanding requests and testing web application security.",
-  },
-];
-
-const assets = [
-  {
-    type: "PDF",
-    title: "Cybersecurity Cheat Sheet",
-    meta: "12 pages · 2.4 MB",
-    accent: "commands",
-  },
-  {
-    type: "ZIP",
-    title: "Security Icon Pack",
-    meta: "24 SVG icons · 860 KB",
-    accent: "icons",
-  },
-  {
-    type: "PDF",
-    title: "Student Resume",
-    meta: "1 page · 440 KB",
-    accent: "resume",
+    copy: "For turning rough concepts into clear flows and interface designs.",
   },
 ];
 
@@ -177,6 +132,12 @@ function Icon({ name, size = 20 }: { name: IconName; size?: number }) {
     code: (
       <>
         <path d="m8 9-3 3 3 3M16 9l3 3-3 3M14 5l-4 14" />
+      </>
+    ),
+    database: (
+      <>
+        <ellipse cx="12" cy="5" rx="8" ry="3" />
+        <path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3" />
       </>
     ),
     download: (
@@ -266,7 +227,6 @@ export default function App() {
   const [filter, setFilter] = useState("All");
   const [openCertificate, setOpenCertificate] = useState<number | null>(0);
   const [activeTool, setActiveTool] = useState(0);
-  const [downloaded, setDownloaded] = useState<string | null>(null);
 
   useEffect(() => {
     document.body.style.overflow = menuOpen ? "hidden" : "";
@@ -336,20 +296,6 @@ export default function App() {
     document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
   };
 
-  const simulateDownload = (title: string) => {
-    const file = new Blob([`${title}\n\nDemo portfolio asset by Chester Neil Landicho.`], {
-      type: "text/plain",
-    });
-    const url = URL.createObjectURL(file);
-    const anchor = document.createElement("a");
-    anchor.href = url;
-    anchor.download = `${title.toLowerCase().replaceAll(" ", "-")}-demo.txt`;
-    anchor.click();
-    URL.revokeObjectURL(url);
-    setDownloaded(title);
-    window.setTimeout(() => setDownloaded(null), 2200);
-  };
-
   return (
     <main>
       <div className="custom-cursor" ref={cursorRef} aria-hidden="true" />
@@ -359,7 +305,7 @@ export default function App() {
         </button>
         <div className="header-status">
           <span className="pulse" />
-          Available for opportunities
+          Open to internships
         </div>
         <button
           className="menu-button"
@@ -381,7 +327,7 @@ export default function App() {
           </button>
         </div>
         <nav aria-label="Main navigation">
-          {["projects", "about", "certifications", "tools", "assets"].map((item, index) => (
+          {["projects", "about", "certifications", "tools"].map((item, index) => (
             <button key={item} onClick={() => goTo(item)}>
               <span>0{index + 1}</span>
               {item}
@@ -389,19 +335,19 @@ export default function App() {
             </button>
           ))}
         </nav>
-        <p>Based in the Philippines · Open to learning, collaboration, and meaningful work.</p>
+        <p>Based in the Philippines · Open to internships, learning, and collaboration.</p>
       </div>
 
       <section className="hero" id="home">
         <div className="hero-grid" aria-hidden="true" />
         <div className="code-flow" aria-hidden="true">
           {[
-            "nmap -sV 10.0.0.1\nPORT   STATE   SERVICE\n22/tcp open    ssh\n443/tcp open   https\n[+] host discovered",
-            "const protect = (data) => {\n  return encrypt(data)\n}\nif (threat.detected) {\n  isolate(host)\n}",
-            "sudo tcpdump -i eth0\nSYN → ACK\nTLSv1.3 handshake\npacket_id: 0x7F3A\nstatus: verified",
-            "SELECT * FROM logs\nWHERE risk_score > 80;\n0 rows compromised\naccess: denied\nsession: secure",
-            "#!/usr/bin/python3\nfor packet in stream:\n  inspect(packet)\n  classify(packet)\n  defend()",
-            "aws sts get-caller-identity\ncloud: connected\nregion: ap-southeast-1\npolicy: least-privilege\n[OK]",
+            "python3 main.py\n[+] loading data\n[+] app ready\nstatus: OK\nexit code: 0",
+            "const app = createApp()\napp.use(router)\napp.listen(3000)\n// server running\nready: true",
+            "git commit -m 'ship it'\ngit push origin main\n✓ build passed\n✓ deployed\nstatus: live",
+            "SELECT name, score\nFROM players\nORDER BY score DESC\nLIMIT 10;\n10 rows returned",
+            "ping 100.64.0.2\nreply: 12ms\ntailscale: connected\nnetwork: stable\n[OK]",
+            "aws sts get-caller-identity\ncloud: connected\nregion: ap-southeast-1\nservice: running\n[OK]",
           ].map((code) => (
             <pre key={code}>
               {code}
@@ -413,22 +359,22 @@ export default function App() {
           ))}
         </div>
         <div className="hero-kicker">
-          <span>IT Graduating Student</span>
-          <span>Cybersecurity</span>
+          <span>BSIT Student</span>
+          <span>Software & Systems</span>
           <span>Portfolio / 2026</span>
         </div>
         <div className="hero-copy">
           <p className="mono-label">Hello, I’m Chester</p>
           <h1>
-            Securing the
+            Building
             <br />
-            <span>digital</span> frontier.
+            <span>reliable</span> tech.
           </h1>
         </div>
         <div className="hero-bottom">
           <p>
-            An aspiring cybersecurity practitioner building safer systems through curiosity, code,
-            and continuous learning.
+            An IT student at STI College Tagaytay who builds apps, works with cloud and networks,
+            and is looking for an internship to keep learning.
           </p>
           <button
             className="round-link"
@@ -440,8 +386,8 @@ export default function App() {
         </div>
         <div className="hero-orbit" aria-hidden="true">
           <div className="orbit-ring" />
-          <Icon name="shield" size={64} />
-          <span>SECURE / LEARN / BUILD / REPEAT /</span>
+          <Icon name="code" size={64} />
+          <span>BUILD / LEARN / SUPPORT / REPEAT /</span>
         </div>
       </section>
 
@@ -449,10 +395,10 @@ export default function App() {
         <SectionHeader
           number="01"
           eyebrow="Selected work"
-          title="Projects built to learn, test & protect."
+          title="Projects built to learn & solve."
         />
         <div className="filter-row" role="group" aria-label="Filter projects">
-          {["All", "Security", "Development"].map((item) => (
+          {["All", "Capstone", "Personal"].map((item) => (
             <button
               key={item}
               className={filter === item ? "active" : ""}
@@ -474,25 +420,9 @@ export default function App() {
               <article className="project-card" key={project.title}>
                 <div className={`project-visual ${project.visual}`}>
                   <span className="visual-index">{project.number}</span>
-                  {project.visual === "packet" && (
-                    <div className="packet-lines">
-                      {[72, 35, 88, 48, 64, 28, 82].map((width, index) => (
-                        <i key={index} style={{ width: `${width}%` }} />
-                      ))}
-                    </div>
-                  )}
                   {project.visual === "vault" && (
                     <div className="vault-mark">
-                      <Icon name="lock" size={54} />
-                    </div>
-                  )}
-                  {project.visual === "phish" && (
-                    <div className="phish-window">
-                      <span />
-                      <span />
-                      <span />
-                      <p>verify_access()</p>
-                      <b>CAUTION: LINK FLAGGED</b>
+                      <Icon name="code" size={54} />
                     </div>
                   )}
                   {project.visual === "grid" && (
@@ -514,6 +444,15 @@ export default function App() {
                       <span key={tag}>{tag}</span>
                     ))}
                   </div>
+                  {project.links.length > 0 && (
+                    <div className="project-links">
+                      {project.links.map((link) => (
+                        <a key={link.href} href={link.href} target="_blank" rel="noopener noreferrer">
+                          {link.label} <Icon name="arrow" size={14} />
+                        </a>
+                      ))}
+                    </div>
+                  )}
                 </div>
               </article>
             ))}
@@ -521,7 +460,7 @@ export default function App() {
       </section>
 
       <section className="about" id="about">
-        <SectionHeader number="02" eyebrow="Profile" title="Curious by nature. Secure by design." />
+        <SectionHeader number="02" eyebrow="Profile" title="Curious by nature. Practical by habit." />
         <div className="about-layout">
           <div
             className="portrait-card"
@@ -530,41 +469,41 @@ export default function App() {
             <div className="portrait-noise" />
             <div className="portrait-monogram">CNL</div>
             <div className="portrait-scan" />
-            <span>USER_ID: 0X_CNL</span>
+            <span>STI / TAGAYTAY</span>
           </div>
           <div className="about-copy">
             <p className="lead">
-              I’m <strong>Chester Neil Landicho</strong>, a graduating Information Technology
-              student and aspiring cybersecurity practitioner.
+              I’m <strong>Chester Neil D. Landicho</strong>, a BS Information Technology student at
+              STI College Tagaytay, expected to graduate in July 2027.
             </p>
             <div className="about-columns">
               <p>
-                I’m interested in the point where people, systems, and security meet. My goal is to
-                help build digital experiences that are not only useful, but resilient and
-                trustworthy.
+                I enjoy the practical side of IT: building apps, setting up systems and networks,
+                and troubleshooting until things work. I’m looking for an internship where I can
+                apply what I’ve learned and grow.
               </p>
               <p>
-                Before switching to IT, I studied Medical Technology for three years. That path
-                strengthened my attention to detail and analytical thinking—skills I now bring to
-                network security, ethical hacking, and development.
+                For our capstone, NumWars, I helped code a mobile math game for Grade 5 students and
+                kept the team on schedule. Outside class, I build projects like Salo and practice
+                with Linux VMs, cloud labs, and home networking.
               </p>
             </div>
             <div className="quick-facts">
               <div>
                 <span>01</span>
-                <p>Graduating IT student</p>
+                <p>BSIT student at STI College Tagaytay</p>
               </div>
               <div>
                 <span>02</span>
-                <p>Based in the Philippines</p>
+                <p>Expected graduation: July 2027</p>
               </div>
               <div>
                 <span>03</span>
-                <p>Focused on cybersecurity</p>
+                <p>Based in the Philippines</p>
               </div>
               <div>
                 <span>04</span>
-                <p>Studied MedTech for 3 years before switching to IT</p>
+                <p>Java · C++ · C# · Python · JavaScript</p>
               </div>
             </div>
           </div>
@@ -593,9 +532,6 @@ export default function App() {
                 </button>
                 <div className="cert-detail">
                   <p>{certificate.detail}</p>
-                  <button className="text-link">
-                    View credential <Icon name="arrow" size={15} />
-                  </button>
                 </div>
               </article>
             );
@@ -604,7 +540,7 @@ export default function App() {
       </section>
 
       <section className="tools" id="tools">
-        <SectionHeader number="04" eyebrow="My stack" title="Tools I use to make ideas work." />
+        <SectionHeader number="04" eyebrow="My stack" title="Tools & technologies I use." />
         <div className="tool-layout">
           <div className="tool-list">
             {tools.map((tool, index) => (
@@ -635,98 +571,34 @@ export default function App() {
         </div>
       </section>
 
-      <section className="assets section-dark" id="assets">
-        <SectionHeader
-          number="05"
-          eyebrow="Free resources"
-          title="Useful things, made to be shared."
-        />
-        <div className="asset-grid">
-          {assets.map((asset, index) => (
-            <article key={asset.title}>
-              <div className={`asset-preview ${asset.accent}`}>
-                <span>{asset.type}</span>
-                {index === 0 && (
-                  <div className="code-lines">
-                    <i>nmap -sV target</i>
-                    <i>sudo tcpdump -i eth0</i>
-                    <i>whois example.com</i>
-                  </div>
-                )}
-                {index === 1 && (
-                  <div className="icon-cloud">
-                    <Icon name="shield" size={34} />
-                    <Icon name="lock" size={34} />
-                    <Icon name="network" size={34} />
-                    <Icon name="terminal" size={34} />
-                  </div>
-                )}
-                {index === 2 && (
-                  <div className="resume-page">
-                    <b>CHESTER NEIL LANDICHO</b>
-                    <i />
-                    <i />
-                    <i />
-                    <i />
-                  </div>
-                )}
-              </div>
-              <div className="asset-info">
-                <div>
-                  <span>{asset.meta}</span>
-                  <h3>{asset.title}</h3>
-                </div>
-                <button
-                  onClick={() => simulateDownload(asset.title)}
-                  aria-label={`Download ${asset.title}`}
-                >
-                  <Icon name="download" size={20} />
-                </button>
-              </div>
-            </article>
-          ))}
-        </div>
-      </section>
-
       <footer>
         <div className="footer-top">
           <p className="mono-label">Have an opportunity or an idea?</p>
           <a href="mailto:landichochesterneil@gmail.com">
             Let’s build
             <br />
-            something <span>secure.</span>
+            something <span>useful.</span>
             <Icon name="arrow" size={60} />
           </a>
         </div>
         <div className="footer-bottom">
-          <p>© 2026 Chester Neil Landicho</p>
+          <p>© 2026 Chester Neil D. Landicho</p>
           <div>
-            <a
-              href="https://www.youtube.com/watch?v=5T5BY1j2MkE&time_continue=1&source_ve_path=MjM4NTE&embeds_referring_euri=https%3A%2F%2Fwww.bing.com%2F&embeds_referring_origin=https%3A%2F%2Fwww.bing.com&themeRefresh=1"
-              target="_blank"
-              rel="noreferrer"
-            >
+            <a href="https://github.com/Random-Chester" target="_blank" rel="noopener noreferrer">
               GitHub
             </a>
             <a
-              href="https://www.youtube.com/watch?v=xwXpNFI4GME&t=1s"
+              href="https://www.linkedin.com/in/landicho-chester-neil-b57921454/"
               target="_blank"
-              rel="noreferrer"
+              rel="noopener noreferrer"
             >
               LinkedIn
             </a>
-            <a href="https://i.pinimg.com/originals/24/72/7a/24727aa6a8986639e195bc50fdfbb08d.jpg">
-              Email
-            </a>
+            <a href="mailto:landichochesterneil@gmail.com">Email</a>
           </div>
           <button onClick={() => goTo("home")}>Back to top ↑</button>
         </div>
       </footer>
-
-      <div className={`toast ${downloaded ? "show" : ""}`} role="status">
-        <Icon name="download" size={17} />
-        Demo download started: {downloaded}
-      </div>
     </main>
   );
 }
