@@ -46,6 +46,8 @@ const certificates = [
     year: "2026",
     title: "AWS Academy Graduate: Cloud Foundations",
     issuer: "AWS Academy",
+    url: "https://www.credly.com/badges/d7ddb299-98f3-4aed-93e9-cefb43a4447f",
+    file: "/certs/aws-academy-cloud-foundations.pdf",
     detail:
       "Training badge for a 20-hour course on core cloud concepts and AWS services, completed on November 9, 2026.",
   },
@@ -53,6 +55,8 @@ const certificates = [
     year: "2026",
     title: "Project Management Fundamentals 101",
     issuer: "PMI Authorized Training Partner · MST Connect",
+    url: "",
+    file: "/certs/pmi-project-management-fundamentals-101.pdf",
     detail:
       "Workshop covering project management basics with an introduction to ClickUp, Trello, and Notion. Completed November 8, 2026 for 4 PDUs.",
   },
@@ -60,6 +64,8 @@ const certificates = [
     year: "2026",
     title: "AWS Training & Certification Labs",
     issuer: "AWS Training and Certification",
+    url: "",
+    file: "",
     detail:
       "Hands-on introductions to Amazon EC2, VPC, S3, DynamoDB, Lambda, API Gateway, CloudFront, IAM, and AWS KMS, plus a basic audit of an AWS environment and a Builder Labs intro to the AWS Cloud.",
   },
@@ -532,6 +538,18 @@ export default function App() {
                 </button>
                 <div className="cert-detail">
                   <p>{certificate.detail}</p>
+                  <div className="project-links">
+                    {certificate.url && (
+                      <a href={certificate.url} target="_blank" rel="noopener noreferrer">
+                        View credential <Icon name="arrow" size={14} />
+                      </a>
+                    )}
+                    {certificate.file && (
+                      <a href={certificate.file} target="_blank" rel="noopener noreferrer">
+                        View certificate <Icon name="arrow" size={14} />
+                      </a>
+                    )}
+                  </div>
                 </div>
               </article>
             );
