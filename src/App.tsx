@@ -48,6 +48,7 @@ const certificates = [
     issuer: "AWS Academy",
     url: "https://www.credly.com/badges/d7ddb299-98f3-4aed-93e9-cefb43a4447f",
     file: "/certs/aws-academy-cloud-foundations.pdf",
+    files: [] as { label: string; href: string }[],
     detail:
       "Training badge for a 20-hour course on core cloud concepts and AWS services, completed on November 9, 2026.",
   },
@@ -57,6 +58,7 @@ const certificates = [
     issuer: "PMI Authorized Training Partner · MST Connect",
     url: "",
     file: "/certs/pmi-project-management-fundamentals-101.pdf",
+    files: [] as { label: string; href: string }[],
     detail:
       "Workshop covering project management basics with an introduction to ClickUp, Trello, and Notion. Completed November 8, 2026 for 4 PDUs.",
   },
@@ -66,8 +68,21 @@ const certificates = [
     issuer: "AWS Training and Certification",
     url: "",
     file: "",
+    files: [
+      { label: "EC2", href: "/certs/aws-labs/ec2.pdf" },
+      { label: "VPC", href: "/certs/aws-labs/vpc.pdf" },
+      { label: "S3", href: "/certs/aws-labs/s3.pdf" },
+      { label: "DynamoDB", href: "/certs/aws-labs/dynamodb.pdf" },
+      { label: "Lambda", href: "/certs/aws-labs/lambda.pdf" },
+      { label: "API Gateway", href: "/certs/aws-labs/api-gateway.pdf" },
+      { label: "CloudFront", href: "/certs/aws-labs/cloudfront.pdf" },
+      { label: "IAM", href: "/certs/aws-labs/iam.pdf" },
+      { label: "KMS", href: "/certs/aws-labs/kms.pdf" },
+      { label: "Basic Audit", href: "/certs/aws-labs/basic-audit.pdf" },
+      { label: "Builder Labs", href: "/certs/aws-labs/builder-labs-intro-to-aws-cloud.pdf" },
+    ],
     detail:
-      "Hands-on introductions to Amazon EC2, VPC, S3, DynamoDB, Lambda, API Gateway, CloudFront, IAM, and AWS KMS, plus a basic audit of an AWS environment and a Builder Labs intro to the AWS Cloud.",
+      "Eleven short AWS courses and labs completed between November 7 and 10, 2026: Amazon EC2, VPC, S3, DynamoDB, Lambda, API Gateway, CloudFront, AWS IAM, AWS KMS, a basic audit of an AWS environment, and Builder Labs: Introduction to AWS Cloud. Each has its own completion certificate.",
   },
 ];
 
@@ -309,6 +324,11 @@ export default function App() {
         <button className="brand" onClick={() => goTo("home")} aria-label="Go to home">
           CN<span>/</span>L
         </button>
+        <div className="header-meta">
+          <span>BSIT Student</span>
+          <span>Software & Systems</span>
+          <span>Portfolio / 2026</span>
+        </div>
         <div className="header-status">
           <span className="pulse" />
           Open to internships
@@ -355,19 +375,8 @@ export default function App() {
             "ping 100.64.0.2\nreply: 12ms\ntailscale: connected\nnetwork: stable\n[OK]",
             "aws sts get-caller-identity\ncloud: connected\nregion: ap-southeast-1\nservice: running\n[OK]",
           ].map((code) => (
-            <pre key={code}>
-              {code}
-              {"\n\n"}
-              {code}
-              {"\n\n"}
-              {code}
-            </pre>
+            <pre key={code}>{Array.from({ length: 12 }, () => code).join("\n\n")}</pre>
           ))}
-        </div>
-        <div className="hero-kicker">
-          <span>BSIT Student</span>
-          <span>Software & Systems</span>
-          <span>Portfolio / 2026</span>
         </div>
         <div className="hero-copy">
           <p className="mono-label">Hello, I’m Chester</p>
@@ -393,7 +402,7 @@ export default function App() {
         <div className="hero-orbit" aria-hidden="true">
           <div className="orbit-ring" />
           <Icon name="code" size={64} />
-          <span>BUILD / LEARN / SUPPORT / REPEAT /</span>
+          <span>BUILD / LEARN / REPEAT /</span>
         </div>
       </section>
 
@@ -549,6 +558,11 @@ export default function App() {
                         View certificate <Icon name="arrow" size={14} />
                       </a>
                     )}
+                    {certificate.files.map((item) => (
+                      <a key={item.href} href={item.href} target="_blank" rel="noopener noreferrer">
+                        {item.label} <Icon name="arrow" size={14} />
+                      </a>
+                    ))}
                   </div>
                 </div>
               </article>
